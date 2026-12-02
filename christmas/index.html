@@ -873,6 +873,12 @@
           </div>
         </div>
       </div>
+      <div class="field" style="background:#F3E5F5; border:1px solid #CE93D8; border-radius:12px; padding:12px 14px;">
+        <label style="display:flex; align-items:center; gap:10px; cursor:pointer; margin:0;">
+          <input type="checkbox" id="talent-yes" style="width:20px; height:20px; flex:none;">
+          <span>🎤 Sign us up for the talent show</span>
+        </label>
+      </div>
 
       <div class="btn-row">
         <button type="submit" class="btn" style="font-size:17px; padding:15px 24px;">🌮 Submit RSVP</button>
@@ -1141,7 +1147,7 @@
 
       // Public table row (Name and Counts ONLY)
       var tr = document.createElement('tr');
-      tr.innerHTML = '<td><strong>' + escapeHTML(att.name) + '</strong></td>'
+      tr.innerHTML = '<td><strong>' + escapeHTML(att.name) + '</strong>' + (att.talent ? ' <span title="Talent show">🎤</span>' : '') + '</td>'
         + '<td style="text-align:center;"><span class="roster-badge adult">' + att.adults + '</span></td>'
         + '<td style="text-align:center;"><span class="roster-badge kid">' + kids + '</span></td>'
         + '<td style="text-align:right;"><strong>' + party + '</strong></td>';
@@ -1184,13 +1190,14 @@
     var donating = prizeBox.checked;
     var prize = donating ? document.getElementById('prize-item').value.trim() : '';
     var prizeValue = donating ? document.getElementById('prize-value').value.trim() : '';
+    var talent = document.getElementById('talent-yes').checked;
     var totalDue = (counts.adults + counts['kids-over']) * 10;
     var totalGuests = counts.adults + counts['kids-over'] + counts['kids-under'];
 
     var payload = {
       name: name, phone: phone, email: email,
       adults: counts.adults, kidsOver: counts['kids-over'], kidsUnder: counts['kids-under'],
-      method: method, prize: prize, prizeValue: prizeValue
+      method: method, prize: prize, prizeValue: prizeValue, talent: talent
     };
 
     btn.disabled = true;
@@ -1200,7 +1207,7 @@
       .then(function(r) { return r.json(); })
       .then(function(res) {
         if (res.result !== 'success') throw new Error(res.error || 'failed');
-        attendees.push({ name: name, adults: payload.adults, kidsOver: payload.kidsOver, kidsUnder: payload.kidsUnder });
+        attendees.push({ name: name, adults: payload.adults, kidsOver: payload.kidsOver, kidsUnder: payload.kidsUnder, talent: talent });
         renderRosters();
         fireConfetti();
         showToast('🎉 RSVP Received! See you on Dec 12!');
@@ -1208,12 +1215,13 @@
         var succ = document.getElementById('rsvp-success');
         var detail = document.getElementById('success-detail');
         detail.textContent = name + ' (' + totalGuests + ' guests) · $' + totalDue + ' via ' + method
-          + (prize ? ' · Raffle prize: ' + prize : '');
+          + (prize ? ' · Raffle prize: ' + prize : '') + (talent ? ' · Talent show: signed up' : '');
         succ.style.display = 'block';
         succ.scrollIntoView({ behavior: 'smooth' });
 
         ['name', 'phone', 'email', 'prize-item', 'prize-value'].forEach(function(id) { document.getElementById(id).value = ''; });
         prizeBox.checked = false;
+        document.getElementById('talent-yes').checked = false;
         prizeBox.dispatchEvent(new Event('change'));
       })
       .catch(function() {
