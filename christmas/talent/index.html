@@ -11,10 +11,7 @@
     --red-dark: #931427;
     --green: #2D6A4F;
     --green-dark: #1B4332;
-    --green-light: #52B788;
     --gold: #FFD166;
-    --orange: #E76F51;
-    --cream: #FFFDF9;
     --card-bg: #FFFFFF;
     --ink: #262626;
     --muted: #666666;
@@ -31,7 +28,7 @@
     padding-bottom: 60px;
   }
   .wrap {
-    max-width: 760px;
+    max-width: 720px;
     margin: 0 auto;
     position: relative;
     padding: 0 16px;
@@ -75,14 +72,14 @@
   /* Header Banner */
   .hero-header {
     background: linear-gradient(180deg, #7A0C1B 0%, #A31627 45%, #C41E3A 100%);
-    padding: 10px 16px 26px;
+    padding: 8px 16px 22px;
     border-radius: 0 0 28px 28px;
     box-shadow: 0 10px 24px rgba(122,12,27,0.22);
-    margin-bottom: 22px;
+    margin-bottom: 20px;
   }
   .hero {
     text-align: center;
-    padding: 8px 10px 0;
+    padding: 6px 8px 0;
     color: #FFF;
   }
   .badge {
@@ -91,17 +88,17 @@
     backdrop-filter: blur(4px);
     border: 1px solid rgba(255, 255, 255, 0.4);
     color: #FFF;
-    padding: 6px 14px;
+    padding: 5px 14px;
     border-radius: 999px;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: bold;
     letter-spacing: 1px;
     text-transform: uppercase;
     margin-bottom: 8px;
   }
   h1 {
-    font-size: clamp(30px, 7.6vw, 52px);
-    margin: 4px 0 8px;
+    font-size: clamp(28px, 7.2vw, 46px);
+    margin: 2px 0 6px;
     line-height: 1.1;
     text-shadow: 0 3px 0 rgba(0,0,0,0.2), 0 8px 20px rgba(0,0,0,0.3);
     letter-spacing: -0.5px;
@@ -109,152 +106,11 @@
   h1 span.gold { color: var(--gold); }
   h1 span.nowrap { white-space: nowrap; }
   .subtitle {
-    font-size: clamp(15px, 4vw, 21px);
-    font-weight: 700;
-    margin: 8px 0 0;
-    color: #FFFDF9;
-    text-shadow: 0 2px 6px rgba(0,0,0,0.45);
-    letter-spacing: 0.3px;
-  }
-
-  /* Interactive Spotlight Tap Toy */
-  .toy-section {
-    background: #FFF;
-    border: 4px solid var(--gold);
-    border-radius: 26px;
-    padding: 20px 16px;
-    margin: 8px auto 20px;
-    text-align: center;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
-  }
-  .tap-cue {
-    display: inline-block;
-    background: var(--red);
-    color: #FFF;
-    font-weight: bold;
     font-size: clamp(14px, 3.6vw, 17px);
-    padding: 9px 18px;
-    border-radius: 999px;
-    box-shadow: 0 4px 10px rgba(196,30,58,0.3);
-    animation: bounce-cue 1.2s infinite ease-in-out;
-    cursor: pointer;
-    user-select: none;
-  }
-  .tap-cue b { color: var(--gold); }
-  @keyframes bounce-cue {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
-  }
-  .stage-container {
-    position: relative;
-    width: min(280px, 76vw);
-    height: min(280px, 76vw);
-    margin: 18px auto 14px;
-  }
-  .holiday-stage {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    background: radial-gradient(circle at 50% 35%, #2D6A4F 0%, #1B4332 68%, #122E22 100%);
-    box-shadow:
-      0 16px 32px rgba(0, 0, 0, 0.22),
-      0 6px 12px rgba(0, 0, 0, 0.12),
-      inset 0 4px 16px rgba(255, 209, 102, 0.35),
-      inset 0 -8px 18px rgba(0, 0, 0, 0.35);
-    border: 10px solid #FFFDF8;
-    outline: 5px solid #C41E3A;
-    cursor: pointer;
-    user-select: none;
-    -webkit-tap-highlight-color: transparent;
-    overflow: hidden;
-    transition: transform 0.12s cubic-bezier(0.18, 1.25, 0.4, 1);
-  }
-  .holiday-stage:active { transform: scale(0.97); }
-  .stage-gold-ring {
-    position: absolute;
-    inset: 10px;
-    border-radius: 50%;
-    border: 2px dashed #FFD166;
-    pointer-events: none;
-    opacity: 0.7;
-  }
-  .stage-watermark {
-    position: absolute;
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    font-size: 62px;
-    opacity: 0.22;
-    pointer-events: none;
-    user-select: none;
-  }
-  .stage-drop {
-    position: absolute;
-    font-size: 32px;
-    line-height: 1;
-    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
-    animation: stage-land 0.38s cubic-bezier(0.18, 1.35, 0.4, 1) forwards;
-    pointer-events: none;
-    user-select: none;
-    z-index: 10;
-  }
-  @keyframes stage-land {
-    0% { transform: translateY(-65px) scale(0.3) rotate(-30deg); opacity: 0; }
-    70% { transform: translateY(0) scale(1.18) rotate(5deg); opacity: 1; }
-    100% { transform: translateY(0) scale(1) rotate(var(--rot, 0deg)); opacity: 1; }
-  }
-  .stage-badge {
-    position: absolute;
-    bottom: -10px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #FFF;
-    color: var(--red);
-    font-weight: 800;
-    font-size: 13px;
-    padding: 6px 16px;
-    border-radius: 999px;
-    border: 2px solid var(--red);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-    z-index: 25;
-    white-space: nowrap;
-    letter-spacing: 0.5px;
-  }
-  .toy-hint {
-    font-size: 13px;
-    color: var(--muted);
-    margin: 6px 0 0;
-  }
-
-  /* Countdown */
-  .countdown {
-    display: flex;
-    justify-content: center;
-    gap: clamp(8px, 2.5vw, 14px);
-    margin: 18px 0 24px;
-  }
-  .cbox {
-    background: #FFF;
-    border: 3px solid var(--green);
-    border-radius: 16px;
-    padding: 8px 12px;
-    min-width: clamp(64px, 18vw, 84px);
-    text-align: center;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.06);
-  }
-  .cnum {
-    font-size: clamp(24px, 6.5vw, 36px);
-    font-weight: bold;
-    color: var(--red);
-    line-height: 1.1;
-  }
-  .clab {
-    font-size: 11px;
-    color: var(--green-dark);
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-top: 2px;
+    margin: 6px 0 0;
+    color: #FFFDF9;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.4);
   }
 
   /* Main Cards */
@@ -262,50 +118,18 @@
     background: var(--card-bg);
     border: 2px solid var(--border);
     border-radius: 24px;
-    padding: 24px 20px;
-    margin-bottom: 24px;
+    padding: 22px 20px;
+    margin-bottom: 22px;
     box-shadow: 0 8px 24px rgba(0,0,0,0.05);
   }
   .card-title {
-    font-size: 22px;
+    font-size: 21px;
     font-weight: bold;
     color: var(--green-dark);
-    margin: 0 0 16px;
+    margin: 0 0 14px;
     display: flex;
     align-items: center;
     gap: 8px;
-  }
-  .info-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-  @media(min-width: 600px) {
-    .info-grid { grid-template-columns: 1fr 1fr; }
-  }
-  .info-item {
-    background: #FAF7F2;
-    padding: 14px 16px;
-    border-radius: 16px;
-    border-left: 5px solid var(--red);
-  }
-  .info-label {
-    font-size: 12px;
-    font-weight: bold;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-  .info-val {
-    font-size: 17px;
-    font-weight: bold;
-    color: var(--ink);
-    margin-top: 4px;
-  }
-  .info-sub {
-    font-size: 13px;
-    color: var(--muted);
-    margin-top: 2px;
   }
 
   /* Form Section */
@@ -361,7 +185,7 @@
     color: #FFF;
   }
 
-  /* Action Buttons */
+  /* Buttons */
   .btn-row {
     display: flex;
     flex-wrap: wrap;
@@ -407,12 +231,12 @@
     background: #FAF7F2;
     border: 2px solid var(--border);
     border-radius: 16px;
-    padding: 14px 10px;
+    padding: 12px 10px;
     margin-bottom: 16px;
     text-align: center;
   }
   .stat-num {
-    font-size: 24px;
+    font-size: 22px;
     font-weight: bold;
     color: var(--red);
   }
@@ -470,23 +294,6 @@
     line-height: 1.4;
   }
 
-  /* Sound Button */
-  .sndbtn {
-    position: fixed;
-    right: 14px;
-    top: 14px;
-    z-index: 60;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    border: 2px solid #FFF;
-    background: var(--red);
-    color: #FFF;
-    font-size: 18px;
-    cursor: pointer;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-  }
-
   /* Admin Panel */
   .admin-panel {
     display: none;
@@ -538,7 +345,6 @@
 <body>
 
 <canvas id="confetti-canvas"></canvas>
-<button id="snd" class="sndbtn" type="button" aria-label="Sound on">🔊</button>
 <div id="toast" class="toast">Talent show sign-up saved! 🎤</div>
 
 <header class="hero-header">
@@ -552,57 +358,16 @@
     <div class="hero">
       <div class="badge">🎄 Yorba Linda SDA Church 🎄</div>
       <h1>Christmas <span class="nowrap"><span class="gold">Talent Show!</span> 🎤</span></h1>
-      <p class="subtitle">Sign Up Your Act for the Church Christmas Party</p>
+      <p class="subtitle">Saturday, Dec 12 · 4:00 to 8:00 PM · Yorba Linda SDA Church</p>
     </div>
   </div>
 </header>
 
 <div class="wrap">
 
-  <!-- Interactive Stage Applause Toy -->
-  <div class="toy-section">
-    <div class="tap-cue" id="tap-cue">👆 <b>TAP TO LIGHT UP</b> THE STAGE! 🎤</div>
-    <div class="stage-container">
-      <div class="holiday-stage" id="stage">
-        <div class="stage-gold-ring"></div>
-        <div class="stage-watermark">🎤</div>
-      </div>
-      <div class="stage-badge" id="pct">⭐ 0% Showtime</div>
-    </div>
-    <p class="toy-hint" id="toy-hint">Tap the stage to warm up the spotlight, then sign up your act below!</p>
-  </div>
-
-  <!-- Countdown Clock -->
-  <div class="countdown" id="countdown">
-    <div class="cbox"><div class="cnum" id="d">-</div><div class="clab">Days</div></div>
-    <div class="cbox"><div class="cnum" id="h">-</div><div class="clab">Hours</div></div>
-    <div class="cbox"><div class="cnum" id="m">-</div><div class="clab">Mins</div></div>
-    <div class="cbox"><div class="cnum" id="s">-</div><div class="clab">Secs</div></div>
-  </div>
-
-  <!-- Event Details Card -->
-  <div class="card" id="details">
-    <div class="card-title">📅 Event Information</div>
-    <div class="info-grid">
-      <div class="info-item">
-        <div class="info-label">When &amp; Time</div>
-        <div class="info-val">Saturday, Dec 12, 2026</div>
-        <div class="info-sub">4:00 PM - 8:00 PM</div>
-      </div>
-      <div class="info-item">
-        <div class="info-label">Where</div>
-        <div class="info-val">Yorba Linda SDA Church</div>
-        <div class="info-sub">19401 Yorba Linda Blvd, Yorba Linda, CA</div>
-      </div>
-    </div>
-    <div class="btn-row">
-      <a class="btn outline" href="../">🌮 Back to Main Christmas Party RSVP</a>
-    </div>
-  </div>
-
   <!-- Talent Show Sign-Up Form -->
   <div class="card" id="signup-card">
-    <div class="card-title">🎤 Talent Show Act Sign-Up</div>
+    <div class="card-title"><span>🎤</span><span>Talent Show Act Sign-Up</span></div>
     <div style="background:#FFF9E6; border:1px solid #FFE082; border-radius:12px; padding:12px 14px; margin-bottom:16px; font-size:14px; line-height:1.4;">
       Performing solo, with family, or with friends? Fill this out so we can build the show schedule and have mics or music ready for you.
     </div>
@@ -660,7 +425,7 @@
         <div class="stat-lbl">Signed Up Acts</div>
       </div>
       <div>
-        <div class="stat-num" style="color:var(--green);" id="stat-status">Dec 12</div>
+        <div class="stat-num" style="color:var(--green);">Dec 12</div>
         <div class="stat-lbl">Show Night</div>
       </div>
     </div>
@@ -670,11 +435,15 @@
         Loading talent show lineup...
       </div>
     </div>
+
+    <div class="btn-row">
+      <a class="btn outline" href="../">🌮 Back to Main Christmas Party RSVP</a>
+    </div>
   </div>
 
   <!-- Footer with Organizer Access -->
-  <footer style="text-align:center; margin-top:30px; font-size:13px; color:var(--muted);">
-    <p>Yorba Linda Seventh-day Adventist Church · Christmas 2026</p>
+  <footer style="text-align:center; margin-top:26px; font-size:13px; color:var(--muted);">
+    <p>Yorba Linda Seventh-day Adventist Church · 19401 Yorba Linda Blvd</p>
     <p>
       <a href="javascript:void(0)" onclick="toggleAdmin()" style="color:var(--muted); text-decoration:underline;">
         🔒 Organizer Sign-in
@@ -704,116 +473,6 @@
 
 <script>
 (function() {
-  // ---- Web Audio API Synthesizer ----
-  var ac = null, muted = false;
-  function audio() {
-    if (muted) return null;
-    var AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return null;
-    if (!ac) ac = new AC();
-    if (ac.state === 'suspended') ac.resume();
-    return ac;
-  }
-  function beep(freq, dur, type, gainVal, delay) {
-    var a = audio(); if (!a) return;
-    setTimeout(function() {
-      try {
-        var osc = a.createOscillator(), g = a.createGain();
-        osc.type = type || 'sine';
-        osc.frequency.setValueAtTime(freq, a.currentTime);
-        g.gain.setValueAtTime(gainVal || 0.15, a.currentTime);
-        g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + dur);
-        osc.connect(g); g.connect(a.destination);
-        osc.start(); osc.stop(a.currentTime + dur);
-      } catch(e) {}
-    }, (delay || 0) * 1000);
-  }
-  function dropSound() {
-    var notes = [523.25, 587.33, 659.25, 783.99, 880, 1046.5];
-    beep(notes[Math.floor(Math.random() * notes.length)], 0.15, 'triangle', 0.16);
-  }
-  function fanfare() {
-    [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach(function(f, i) {
-      beep(f, 0.35, 'triangle', 0.2, i * 0.1);
-    });
-  }
-
-  var sndBtn = document.getElementById('snd');
-  sndBtn.addEventListener('click', function() {
-    muted = !muted;
-    sndBtn.textContent = muted ? '🔇' : '🔊';
-    if (!muted) beep(660, 0.12, 'triangle', 0.2);
-  });
-
-  // ---- Interactive Stage Tap Toy ----
-  var taps = 0, MAX_TAPS = 15;
-  var stage = document.getElementById('stage');
-  var pct = document.getElementById('pct');
-  var cue = document.getElementById('tap-cue');
-  var items = ['🎤','🎶','⭐','🎹','🎸','👏','✨','🎻','🎄'];
-
-  function dropItem(x, y) {
-    taps++;
-    var p = Math.min(Math.round((taps / MAX_TAPS) * 100), 100);
-    pct.textContent = '⭐ ' + p + '% Showtime';
-    dropSound();
-
-    var rect = stage.getBoundingClientRect();
-    var radius = (rect.width / 2) - 32;
-    var centerX = rect.width / 2;
-    var centerY = rect.height / 2;
-    var clickX = (x - rect.left) - centerX;
-    var clickY = (y - rect.top) - centerY;
-    var dist = Math.sqrt(clickX * clickX + clickY * clickY);
-    if (dist > radius) {
-      var angle = Math.atan2(clickY, clickX);
-      clickX = Math.cos(angle) * (radius - 8 + Math.random() * 6);
-      clickY = Math.sin(angle) * (radius - 8 + Math.random() * 6);
-    }
-
-    var el = document.createElement('div');
-    el.className = 'stage-drop';
-    el.textContent = items[Math.floor(Math.random() * items.length)];
-    var rot = Math.round((Math.random() - 0.5) * 40);
-    el.style.setProperty('--rot', rot + 'deg');
-    el.style.left = (centerX + clickX - 16) + 'px';
-    el.style.top = (centerY + clickY - 16) + 'px';
-    stage.appendChild(el);
-
-    if (taps >= MAX_TAPS && taps - 1 < MAX_TAPS) {
-      pct.textContent = '🎉 100% Showtime!';
-      cue.innerHTML = '🌟 <b>STAGE READY!</b> SIGN UP BELOW! 🎤';
-      fanfare();
-      fireConfetti();
-    }
-  }
-
-  stage.addEventListener('pointerdown', function(e) { dropItem(e.clientX, e.clientY); });
-  cue.addEventListener('click', function() {
-    var rect = stage.getBoundingClientRect();
-    dropItem(rect.left + rect.width / 2, rect.top + rect.height / 2);
-  });
-
-  // ---- Countdown Clock ----
-  var target = new Date(2026, 11, 12, 16, 0, 0);
-  var dEl = document.getElementById('d'), hEl = document.getElementById('h'),
-      mEl = document.getElementById('m'), sEl = document.getElementById('s');
-  function updateClock() {
-    var diff = target - new Date();
-    if (diff <= 0) {
-      document.getElementById('countdown').innerHTML =
-        '<div class="cbox" style="min-width:auto; padding:10px 24px;"><div class="cnum">SHOWTIME! 🎤🎉</div></div>';
-      return;
-    }
-    var secs = Math.floor(diff / 1000);
-    dEl.textContent = Math.floor(secs / 86400);
-    hEl.textContent = Math.floor((secs % 86400) / 3600);
-    mEl.textContent = Math.floor((secs % 3600) / 60);
-    sEl.textContent = secs % 60;
-  }
-  setInterval(updateClock, 1000);
-  updateClock();
-
   // ---- Quick Length Chips ----
   var lenInput = document.getElementById('approx-length');
   var chips = document.querySelectorAll('#length-chips .chip');
@@ -910,7 +569,6 @@
           approxLength: payload.approxLength
         });
         renderLineup();
-        fanfare();
         fireConfetti();
         showToast('🎉 Talent show act saved! See you Dec 12!');
 
