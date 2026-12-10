@@ -369,7 +369,7 @@
   <div class="card" id="signup-card">
     <div class="card-title"><span>🎤</span><span>Talent Show Act Sign-Up</span></div>
     <div style="background:#FFF9E6; border:1px solid #FFE082; border-radius:12px; padding:12px 14px; margin-bottom:16px; font-size:14px; line-height:1.4;">
-      Performing solo, with family, or with friends? Fill this out so we can build the show schedule and have mics or music ready for you.
+      Performing solo, with family, or with friends? Fill this out so we can build the show schedule. <strong>Have more than one act?</strong> You can submit this form as many times as you need!
     </div>
     <form id="talent-form">
       <div class="field">
@@ -411,7 +411,8 @@
       <div id="signup-success" style="display:none; background:#E8F5E9; border:2px solid var(--green); border-radius:18px; padding:18px; margin-top:16px; text-align:center;">
         <div style="font-size:28px;">🎉🎤</div>
         <div style="font-weight:bold; font-size:18px; color:var(--green-dark); margin:6px 0 4px;">You're on the lineup!</div>
-        <p style="font-size:14px; color:var(--ink); margin:0;" id="success-detail"></p>
+        <p style="font-size:14px; color:var(--ink); margin:0 0 12px;" id="success-detail"></p>
+        <button type="button" class="btn green" id="add-another-btn" style="flex:none; padding:10px 20px; font-size:14px;">➕ Sign Up Another Act</button>
       </div>
     </form>
   </div>
@@ -590,6 +591,13 @@
         btn.disabled = false;
         btn.textContent = '🎤 Submit Talent Show Sign-Up';
       });
+  });
+
+  document.getElementById('add-another-btn').addEventListener('click', function() {
+    document.getElementById('signup-success').style.display = 'none';
+    var grp = document.getElementById('group-name');
+    document.getElementById('signup-card').scrollIntoView({ behavior: 'smooth' });
+    setTimeout(function() { grp.focus(); }, 350);
   });
 
   // ---- Organizer Toggle ----
