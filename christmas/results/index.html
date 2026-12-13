@@ -17,7 +17,7 @@
   .board { display:flex; flex-direction:column; justify-content:center; gap:2.2vh; padding-top:5vh; }
   .cat h2 { margin:0 0 .8vh; font-size:min(2.4vw,4vh); color:#FFD166; }
   .cat .rows { display:flex; flex-direction:column; gap:.7vh; }
-  .row { display:grid; grid-template-columns:minmax(0,1fr) 3em; align-items:center; gap:1vw; font-size:min(1.5vw,2.3vh); transition:transform .5s; }
+  .row { display:grid; grid-template-columns:minmax(0,1fr); align-items:center; gap:1vw; font-size:min(1.5vw,2.3vh); transition:transform .5s; }
   .row .name { position:relative; padding:.45em .8em; border-radius:999px; background:#ffffff1f; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
   .row .fill { position:absolute; inset:0 auto 0 0; background:linear-gradient(90deg,#2D6A4F,#52b788); border-radius:999px; transition:width .8s cubic-bezier(.2,.9,.3,1); z-index:0; }
   .row .name span { position:relative; z-index:1; }
@@ -70,7 +70,7 @@
   <div class="podium" id="podium"></div>
 </div>
 <div class="btns">
-  <button class="ghost" id="hideBtn">Hide counts</button>
+  <button class="ghost" id="hideBtn">Hide bars</button>
   <button id="revealBtn">🏆 Reveal winners</button>
 </div>
 <canvas id="c"></canvas>
@@ -89,7 +89,7 @@ function draw() {
     var rs = sorted(c).slice(0, 4), max = Math.max(1, rs.length ? rs[0].votes : 1);
     return '<div class="cat"><h2>' + c.emoji + " " + esc(c.name) + '</h2><div class="rows">' + rs.map(function (r) {
       var s = split(r.act);
-      return '<div class="row"><div class="name"><div class="fill" style="width:' + (r.votes / max * 100) + '%"></div><span>' + esc(cap(s.who)) + (s.what ? ' <small style="opacity:.75">· ' + esc(s.what) + '</small>' : "") + '</span></div><div class="v">' + r.votes + '</div></div>';
+      return '<div class="row"><div class="name"><div class="fill" style="width:' + (r.votes / max * 100) + '%"></div><span>' + esc(cap(s.who)) + (s.what ? ' <small style="opacity:.75">· ' + esc(s.what) + '</small>' : "") + '</span></div></div>';
     }).join("") + '</div></div>';
   }).join("");
 }
@@ -100,7 +100,7 @@ poll(); setInterval(poll, 5000);
 
 document.getElementById("hideBtn").onclick = function () {
   var on = document.getElementById("live").classList.toggle("hide-bars");
-  this.textContent = on ? "Show counts" : "Hide counts";
+  this.textContent = on ? "Show bars" : "Hide bars";
 };
 
 // Top 3 places with ties: acts tied on votes share a place.
@@ -120,7 +120,7 @@ function showCat(i) {
     var grp = pl[k] || [];
     var who = grp.map(function (r) { return esc(cap(split(r.act).who)); }).join(" &amp; ") || "—";
     var what = grp.length === 1 ? esc(split(grp[0].act).what) : (grp.length > 1 ? "Tie!" : "");
-    return '<div class="place p' + (k + 1) + '"><div class="medal">' + medals[k] + '</div><div class="who">' + who + '</div><div class="what">' + what + '</div><div class="votes">' + (grp[0] ? grp[0].votes + " vote" + (grp[0].votes === 1 ? "" : "s") : "") + '</div><div class="block">' + (k + 1) + '</div></div>';
+    return '<div class="place p' + (k + 1) + '"><div class="medal">' + medals[k] + '</div><div class="who">' + who + '</div><div class="what">' + what + '</div><div class="block">' + (k + 1) + '</div></div>';
   }).join("");
   [3, 2, 1].forEach(function (p, k) {
     setTimeout(function () { var el = document.querySelector(".p" + p); if (el) el.classList.add("show"); confetti(p === 1 ? 260 : 90); }, 1200 + k * 2200);
