@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talent Show Voting · Live Results</title>
+<style>
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; }
+  body { font-family:"Trebuchet MS",-apple-system,"Segoe UI",Roboto,sans-serif; color:#fff; background:radial-gradient(circle at 50% 0,#c41e3a,#5c0d1b 70%); overflow:hidden; }
+  .live { display:grid; grid-template-columns:minmax(260px,32vw) 1fr; gap:4vw; height:100%; padding:4vh 4vw; }
+  .qrbox { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+  .qrbox h1 { font-size:min(4.4vw,7vh); margin:0 0 2vh; line-height:1.1; }
+  .qrbox img { width:100%; max-width:46vh; background:#fff; border-radius:18px; padding:1.4vh; box-shadow:0 10px 40px #0006; }
+  .qrbox p { font-size:min(2vw,3.4vh); margin:2vh 0 0; opacity:.92; }
+  .qrbox .count { font-size:min(2.6vw,4.4vh); font-weight:bold; color:#FFD166; margin-top:1.5vh; }
+  .board { display:flex; flex-direction:column; justify-content:center; gap:2.2vh; padding-top:5vh; }
+  .cat h2 { margin:0 0 .8vh; font-size:min(2.4vw,4vh); color:#FFD166; }
+  .cat .rows { display:flex; flex-direction:column; gap:.7vh; }
+  .row { display:grid; grid-template-columns:minmax(0,1fr) 3em; align-items:center; gap:1vw; font-size:min(1.5vw,2.3vh); transition:transform .5s; }
+  .row .name { position:relative; padding:.45em .8em; border-radius:999px; background:#ffffff1f; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+  .row .fill { position:absolute; inset:0 auto 0 0; background:linear-gradient(90deg,#2D6A4F,#52b788); border-radius:999px; transition:width .8s cubic-bezier(.2,.9,.3,1); z-index:0; }
+  .row .name span { position:relative; z-index:1; }
+  .row .v { font-weight:bold; text-align:right; }
+  .btns { position:fixed; right:1.5vw; top:1.5vh; display:flex; gap:10px; z-index:5; }
+  .btns button { border:0; border-radius:999px; padding:.8em 1.4em; font:inherit; font-weight:bold; font-size:min(1.2vw,2vh); background:#FFD166; color:#5a4300; cursor:pointer; box-shadow:0 6px 18px #0005; }
+  .btns button.ghost { background:#ffffff2a; color:#fff; }
+  .hide-bars .row .fill, .hide-bars .row .v { visibility:hidden; }
+  /* Winners */
+  .win { position:fixed; inset:0; z-index:4; display:none; flex-direction:column; align-items:center; justify-content:center; background:radial-gradient(circle at 50% 30%,#0b6e4f,#052e21 75%); }
+  .win.on { display:flex; }
+  .win h1 { font-size:min(5.5vw,9vh); margin:0 0 5vh; text-shadow:0 4px 20px #0008; }
+  .podium { display:flex; align-items:flex-end; gap:2.5vw; }
+  .place { width:26vw; text-align:center; opacity:0; transform:translateY(40px) scale(.8); transition:all .9s cubic-bezier(.2,1.4,.4,1); }
+  .place.show { opacity:1; transform:none; }
+  .place .medal { font-size:min(8vw,13vh); }
+  .place .who { font-size:min(2.4vw,4vh); font-weight:bold; margin:.6vh 0; }
+  .place .what { font-size:min(1.6vw,2.7vh); opacity:.85; min-height:1.3em; }
+  .place .votes { font-size:min(1.8vw,3vh); color:#FFD166; margin-top:.6vh; }
+  .place .block { margin-top:1.5vh; border-radius:14px 14px 0 0; background:linear-gradient(#FFD166,#e0a800); color:#5a4300; font-weight:bold; font-size:min(5vw,9vh); display:flex; align-items:center; justify-content:center; }
+  .p1 .block { height:30vh; } .p2 .block { height:21vh; background:linear-gradient(#e9ecef,#adb5bd); color:#333; } .p3 .block { height:14vh; background:linear-gradient(#f4a261,#b86b2e); color:#3d1f00; }
+  .p1 { order:2; } .p2 { order:1; } .p3 { order:3; }
+  .p1.show .medal { animation:bob 1.2s ease-in-out infinite alternate; }
+  @keyframes bob { to { transform:translateY(-1.2vh) rotate(6deg) scale(1.08); } }
+  canvas { position:fixed; inset:0; pointer-events:none; z-index:10; }
+  @media (max-width:700px) {
+    body { overflow:auto; }
+    .live { grid-template-columns:1fr; height:auto; }
+    .row { font-size:15px; }
+    .podium { flex-direction:column; align-items:center; gap:2vh; }
+    .place { width:80vw; } .place .block { display:none; }
+    .p1 { order:1; } .p2 { order:2; } .p3 { order:3; }
+    .btns button { font-size:14px; }
+  }
+</style>
+</head>
+<body>
+<div class="live" id="live">
+  <div class="qrbox">
+    <h1>🗳️ Vote for your<br>favorite acts!</h1>
+    <img src="../vote/qr.svg" alt="Scan to vote">
+    <p>Scan with your phone camera<br><b>darenlam.github.io/invite/christmas/vote</b></p>
+    <div style="font-size:min(1.8vw,3vh);margin-top:1.5vh">🌟 Most Talented · 😂 Most Fun to Watch<br>🎄 Best Christmas Spirit</div>
+    <div class="count" id="count">0 votes so far</div>
+  </div>
+  <div class="board" id="board"></div>
+</div>
+<div class="win" id="win">
+  <h1 id="wtitle">🏆 And the winners are… 🏆</h1>
+  <div class="podium" id="podium"></div>
+</div>
+<div class="btns">
+  <button class="ghost" id="hideBtn">Hide counts</button>
+  <button id="revealBtn">🏆 Reveal winners</button>
+</div>
+<canvas id="c"></canvas>
+<script>
+var API = "https://script.google.com/macros/s/AKfycbzy6C4yEXGIevYrXEGDj3bw-nY17ME8IYExy5JLzJc00wLQI8zHTPD3RYmJTz575FTBsg/exec";
+var data = { ballots: 0, categories: [] };
+var step = -1;
+function esc(s) { var d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+function cap(s) { return s.replace(/\s*\([^)]*\)/g, "").replace(/(^|\s)([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); }); }
+function split(l) { var i = l.indexOf(" - "); return i < 0 ? { who: l, what: "" } : { who: l.slice(0, i), what: l.slice(i + 3) }; }
+
+function sorted(c) { return c.results.slice().sort(function (a, b) { return b.votes - a.votes; }); }
+function draw() {
+  document.getElementById("count").textContent = data.ballots + (data.ballots === 1 ? " person has" : " people have") + " voted";
+  document.getElementById("board").innerHTML = data.categories.map(function (c) {
+    var rs = sorted(c).slice(0, 4), max = Math.max(1, rs.length ? rs[0].votes : 1);
+    return '<div class="cat"><h2>' + c.emoji + " " + esc(c.name) + '</h2><div class="rows">' + rs.map(function (r) {
+      var s = split(r.act);
+      return '<div class="row"><div class="name"><div class="fill" style="width:' + (r.votes / max * 100) + '%"></div><span>' + esc(cap(s.who)) + (s.what ? ' <small style="opacity:.75">· ' + esc(s.what) + '</small>' : "") + '</span></div><div class="v">' + r.votes + '</div></div>';
+    }).join("") + '</div></div>';
+  }).join("");
+}
+function poll() {
+  return fetch(API + "?type=results&t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) { data = d; draw(); }).catch(function () {});
+}
+poll(); setInterval(poll, 5000);
+
+document.getElementById("hideBtn").onclick = function () {
+  var on = document.getElementById("live").classList.toggle("hide-bars");
+  this.textContent = on ? "Show counts" : "Hide counts";
+};
+
+// Top 3 places with ties: acts tied on votes share a place.
+function podium(c) {
+  var places = [], lastVotes = null;
+  sorted(c).filter(function (r) { return r.votes > 0; }).forEach(function (r) {
+    if (r.votes !== lastVotes) { if (places.length === 3) return; places.push([]); lastVotes = r.votes; }
+    places[places.length - 1].push(r);
+  });
+  return places;
+}
+var medals = ["🥇", "🥈", "🥉"];
+function showCat(i) {
+  var c = data.categories[i], pl = podium(c);
+  document.getElementById("wtitle").textContent = c.emoji + " " + c.name + " " + c.emoji;
+  document.getElementById("podium").innerHTML = [0, 1, 2].map(function (k) {
+    var grp = pl[k] || [];
+    var who = grp.map(function (r) { return esc(cap(split(r.act).who)); }).join(" &amp; ") || "—";
+    var what = grp.length === 1 ? esc(split(grp[0].act).what) : (grp.length > 1 ? "Tie!" : "");
+    return '<div class="place p' + (k + 1) + '"><div class="medal">' + medals[k] + '</div><div class="who">' + who + '</div><div class="what">' + what + '</div><div class="votes">' + (grp[0] ? grp[0].votes + " vote" + (grp[0].votes === 1 ? "" : "s") : "") + '</div><div class="block">' + (k + 1) + '</div></div>';
+  }).join("");
+  [3, 2, 1].forEach(function (p, k) {
+    setTimeout(function () { var el = document.querySelector(".p" + p); if (el) el.classList.add("show"); confetti(p === 1 ? 260 : 90); }, 1200 + k * 2200);
+  });
+}
+var revealBtn = document.getElementById("revealBtn");
+revealBtn.onclick = function () {
+  var win = document.getElementById("win");
+  if (step === data.categories.length - 1) { step = -1; win.classList.remove("on"); revealBtn.textContent = "🏆 Reveal winners"; return; }
+  (step === -1 ? poll() : Promise.resolve()).then(function () {
+    step++;
+    win.classList.add("on");
+    showCat(step);
+    revealBtn.textContent = step < data.categories.length - 1 ? "Next: " + data.categories[step + 1].emoji + " " + data.categories[step + 1].name : "← Back to live votes";
+  });
+};
+
+// Lightweight confetti.
+var cv = document.getElementById("c"), cx = cv.getContext("2d"), bits = [];
+function size() { cv.width = innerWidth; cv.height = innerHeight; } size(); addEventListener("resize", size);
+function confetti(n) {
+  var cols = ["#FFD166", "#C41E3A", "#52b788", "#fff", "#4cc9f0", "#f72585"];
+  for (var i = 0; i < n; i++) bits.push({ x: cv.width / 2 + (Math.random() - .5) * cv.width * .6, y: -20 - Math.random() * cv.height * .3, vx: (Math.random() - .5) * 6, vy: 2 + Math.random() * 5, r: Math.random() * 6.28, vr: (Math.random() - .5) * .3, c: cols[i % cols.length], w: 8 + Math.random() * 8 });
+}
+(function tick() {
+  cx.clearRect(0, 0, cv.width, cv.height);
+  bits = bits.filter(function (b) { return b.y < cv.height + 30; });
+  bits.forEach(function (b) { b.x += b.vx; b.y += b.vy; b.vy += .05; b.r += b.vr; cx.save(); cx.translate(b.x, b.y); cx.rotate(b.r); cx.fillStyle = b.c; cx.fillRect(-b.w / 2, -b.w / 4, b.w, b.w / 2); cx.restore(); });
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
