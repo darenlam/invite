@@ -72,7 +72,7 @@ var voter = localStorage.getItem("ylsdaVoter");
 if (!voter) { voter = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2)); localStorage.setItem("ylsdaVoter", voter); }
 var cats = [];
 var cur = 0;
-var picks = JSON.parse(localStorage.getItem("ylsdaPicks3") || "{}");
+var picks = JSON.parse(localStorage.getItem("ylsdaPicksR2") || "{}");
 var acts = [];
 
 function split(label) {
@@ -131,8 +131,8 @@ document.getElementById("go").addEventListener("click", function () {
     .then(function (r) { return r.json(); })
     .then(function (res) {
       if (res.result !== "success") throw new Error(res.error || "failed");
-      localStorage.setItem("ylsdaPicks3", JSON.stringify(body));
-      localStorage.setItem("ylsdaVoted", "1");
+      localStorage.setItem("ylsdaPicksR2", JSON.stringify(body));
+      localStorage.setItem("ylsdaVotedR2", "1");
       document.getElementById("done").hidden = false;
       document.getElementById("done").scrollIntoView({ behavior: "smooth" });
       go.textContent = res.updated ? "✅ Vote updated" : "✅ Voted!";
@@ -143,7 +143,7 @@ document.getElementById("go").addEventListener("click", function () {
 fetch(API + "?type=results").then(function (r) { return r.json(); }).then(function (d) {
   acts = d.acts; cats = d.categories.map(function (c) { return { key: c.key, name: c.name, emoji: c.emoji }; });
   render();
-  if (localStorage.getItem("ylsdaVoted")) { document.getElementById("done").hidden = false; document.getElementById("go").textContent = "✅ Voted! Change picks and vote again"; }
+  if (localStorage.getItem("ylsdaVotedR2")) { document.getElementById("done").hidden = false; document.getElementById("go").textContent = "✅ Voted! Change picks and vote again"; }
 }).catch(function () { document.getElementById("list").innerHTML = '<div class="msg">Couldn\'t load the acts. Pull down to refresh.</div>'; });
 </script>
 </body>
